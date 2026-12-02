@@ -357,17 +357,16 @@ a {
   transition: height 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Logo del menú: ícono SVG + nombre en texto real (letras con hinting, nítidas en cualquier pantalla) */
+/* Logo del menú: ícono SVG + nombre en texto real (letras con hinting, nítidas en cualquier pantalla).
+   Todo se escala con --h (alto del ícono) y replica las proporciones del logo original. */
 .logo a { display: block; text-decoration: none; }
-.brand-lockup { display: flex; align-items: center; gap: 15px; color: #1f4d3a; }
-.logo img.brand-icon, .mobile-only-logo img.brand-icon { height: 52px; width: auto; flex: none; }
-.brand-text { display: flex; flex-direction: column; line-height: 1; }
-.brand-name { font-family: 'Libre Caslon Text', Georgia, serif; font-weight: 700; font-size: 26px; letter-spacing: 0.06em; color: #111; white-space: nowrap; }
-.brand-tag { font-family: 'Jost', system-ui, sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #2b2e30; margin-top: 7px; white-space: nowrap; }
-.navbar-scrolled .logo img.brand-icon { height: 42px; }
-.navbar-scrolled .brand-name { font-size: 22px; }
-.navbar-scrolled .brand-tag { font-size: 10px; margin-top: 5px; }
-.brand-name, .brand-tag { transition: font-size 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+.brand-lockup { --h: 52px; display: flex; align-items: flex-start; gap: calc(var(--h) * 0.354); }
+.logo img.brand-icon, .mobile-only-logo img.brand-icon { height: var(--h); width: auto; flex: none; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; padding-top: calc(var(--h) * 0.206); }
+.brand-name { font-family: 'Libre Caslon Text', Georgia, serif; font-weight: 700; font-size: calc(var(--h) * 0.442); letter-spacing: 0.06em; color: #111; white-space: nowrap; }
+.brand-tag { font-family: 'Jost', system-ui, sans-serif; font-weight: 500; font-size: calc(var(--h) * 0.202); letter-spacing: 0.08em; text-transform: uppercase; color: #2b2e30; margin-top: calc(var(--h) * 0.09); white-space: nowrap; }
+.navbar-scrolled .brand-lockup { --h: 42px; }
+.brand-name, .brand-tag, .brand-text, .brand-lockup { transition: font-size 0.45s cubic-bezier(0.16, 1, 0.3, 1), padding 0.45s cubic-bezier(0.16, 1, 0.3, 1), margin 0.45s cubic-bezier(0.16, 1, 0.3, 1), gap 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
 .visually-hidden-brand { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Navbar Shrink on Scroll */
@@ -894,13 +893,8 @@ a {
   .navbar.navbar-scrolled .mobile-only-logo img {
     height: 38px;
   }
-  .mobile-only-logo img.brand-icon { height: 46px; }
-  .mobile-only-logo .brand-name { font-size: 22px; }
-  .mobile-only-logo .brand-tag { font-size: 9.5px; margin-top: 5px; }
-  .mobile-only-logo .brand-lockup { gap: 12px; }
-  .navbar.navbar-scrolled .mobile-only-logo img.brand-icon { height: 38px; }
-  .navbar.navbar-scrolled .mobile-only-logo .brand-name { font-size: 19px; }
-  .navbar.navbar-scrolled .mobile-only-logo .brand-tag { font-size: 8.5px; margin-top: 4px; }
+  .mobile-only-logo .brand-lockup { --h: 46px; }
+  .navbar.navbar-scrolled .mobile-only-logo .brand-lockup { --h: 38px; }
 
   /* Botón Hamburguesa */
   .mobile-menu-btn {
