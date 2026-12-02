@@ -2366,6 +2366,12 @@ body.rounded-cards {
 .footer-link:hover, .footer-link:focus-visible { color: var(--primary-color); text-decoration: underline; }
 .footer-brand { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--spacing-2); }
 .footer-brand img { height: 110px; width: auto; display: block; }
+/* Logo del pie: ícono SVG + texto real, con las proporciones del logo cuadrado original */
+.footer-brand a { text-decoration: none; }
+.brand-stack { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.footer-brand img.brand-icon { height: 58px; width: auto; margin-bottom: 11px; }
+.brand-stack .brand-name { font-family: 'Lusitana', 'Libre Caslon Text', Georgia, serif; font-weight: 700; font-size: 24px; letter-spacing: 0.094em; margin-right: -0.094em; color: #111; white-space: nowrap; }
+.brand-stack .brand-tag { font-family: 'Jost', system-ui, sans-serif; font-weight: 500; font-size: 10.2px; letter-spacing: 0.12em; margin-right: -0.12em; text-transform: uppercase; color: #2b2e30; margin-top: 6px; white-space: nowrap; }
 .footer-slogan { font-family: var(--font-heading); font-style: italic; font-weight: 400; color: var(--primary-dark); margin: 0; }
 .footer-map { border-radius: var(--radius-lg); overflow: hidden; height: 200px; box-shadow: var(--shadow-sm); }
 .footer-map iframe { border: 0; display: block; }
