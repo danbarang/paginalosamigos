@@ -4,6 +4,7 @@
 @font-face { font-family: 'Jost'; src: url('/fuentes/Jost400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Jost'; src: url('/fuentes/Jost500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Jost'; src: url('/fuentes/Jost600.woff2') format('woff2'); font-weight: 600 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lusitana'; src: url('/fuentes/Lusitana700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
 
 :root {
   /* Colores de la marca (diseno/sistema-de-marca/tokens.css) */
@@ -360,11 +361,11 @@ a {
 /* Logo del menú: ícono SVG + nombre en texto real (letras con hinting, nítidas en cualquier pantalla).
    Todo se escala con --h (alto del ícono) y replica las proporciones del logo original. */
 .logo a { display: block; text-decoration: none; }
-.brand-lockup { --h: 52px; display: flex; align-items: flex-start; gap: calc(var(--h) * 0.354); }
+.brand-lockup { --h: 52px; display: flex; align-items: flex-start; gap: calc(var(--h) * 0.338); }
 .logo img.brand-icon, .mobile-only-logo img.brand-icon { height: var(--h); width: auto; flex: none; }
-.brand-text { display: flex; flex-direction: column; line-height: 1; padding-top: calc(var(--h) * 0.206); }
-.brand-name { font-family: 'Libre Caslon Text', Georgia, serif; font-weight: 700; font-size: calc(var(--h) * 0.442); letter-spacing: 0.06em; color: #111; white-space: nowrap; }
-.brand-tag { font-family: 'Jost', system-ui, sans-serif; font-weight: 500; font-size: calc(var(--h) * 0.202); letter-spacing: 0.08em; text-transform: uppercase; color: #2b2e30; margin-top: calc(var(--h) * 0.09); white-space: nowrap; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; padding-top: calc(var(--h) * 0.187); }
+.brand-name { font-family: 'Lusitana', 'Libre Caslon Text', Georgia, serif; font-weight: 700; font-size: calc(var(--h) * 0.456); letter-spacing: 0.085em; color: #111; white-space: nowrap; }
+.brand-tag { font-family: 'Jost', system-ui, sans-serif; font-weight: 500; font-size: calc(var(--h) * 0.202); letter-spacing: 0.08em; text-transform: uppercase; color: #2b2e30; margin-top: calc(var(--h) * 0.081); white-space: nowrap; }
 .navbar-scrolled .brand-lockup { --h: 42px; }
 .brand-name, .brand-tag, .brand-text, .brand-lockup { transition: font-size 0.45s cubic-bezier(0.16, 1, 0.3, 1), padding 0.45s cubic-bezier(0.16, 1, 0.3, 1), margin 0.45s cubic-bezier(0.16, 1, 0.3, 1), gap 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
 .visually-hidden-brand { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
