@@ -351,7 +351,7 @@ a {
 }
 
 .logo img {
-  height: 60px;
+  height: 52px;
   width: auto;
   display: block;
   transition: height 0.45s cubic-bezier(0.16, 1, 0.3, 1);
@@ -365,7 +365,7 @@ a {
 }
 
 .navbar-scrolled .logo img {
-  height: 48px;
+  height: 42px;
 }
 
 .nav-links {
@@ -872,14 +872,14 @@ a {
   }
 
   .mobile-only-logo img {
-    height: 54px;
+    height: 48px;
     width: auto;
     display: block;
     transition: height 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .navbar.navbar-scrolled .mobile-only-logo img {
-    height: 44px;
+    height: 38px;
   }
 
   /* Botón Hamburguesa */
