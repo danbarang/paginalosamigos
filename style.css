@@ -673,6 +673,16 @@ a {
   color: var(--primary-color);
 }
 .perfil-breve img { border-radius: 50%; flex: none; }
+.perfil-especialidad {
+  display: block;
+  font-weight: 600;
+  color: var(--primary-dark);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.specialist-expertiz .perfil-especialidad,
+p > .perfil-especialidad { margin-bottom: .35rem; }
+.profile-card .perfil-especialidad { font-size: .92rem; }
 .perfil-breve strong {
   display: block;
   font-family: var(--font-heading);
