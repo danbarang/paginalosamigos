@@ -156,68 +156,97 @@ document.addEventListener('DOMContentLoaded', () => {
   // SECCIÓN: AGENDAR CON ESPECIALISTAS (Pestañas Desktop + Acordeón Móvil)
   // ==========================================================================
   function initSpecialistsTabs() {
-    const tabButtons = document.querySelectorAll('.specialist-tab-btn');
-    const accordionItems = document.querySelectorAll('.specialist-accordion-item');
+    const tabs = [...document.querySelectorAll('.specialist-tab-btn')];
+    const items = [...document.querySelectorAll('.specialist-accordion-item')];
+    if (!tabs.length || !items.length) return;
 
-    if (!tabButtons.length || !accordionItems.length) return;
+    const mobile = window.matchMedia('(max-width: 768px)');
+    const requested = new URLSearchParams(location.search).get('especialidad');
+    const initial = items.find(item => item.dataset.specialty === requested);
+    let selected = initial || items[0];
+    // En celular el acordeón comienza cerrado, excepto si la persona ya eligió un área.
+    let expanded = Boolean(initial);
+    let scrollTimer;
 
-    function setActiveSpecialty(targetSpecialty) {
-      // 1. Actualizar botones de pestañas en escritorio
-      tabButtons.forEach(btn => {
-        const isMatch = btn.getAttribute('data-target') === targetSpecialty;
-        btn.classList.toggle('active', isMatch);
-        btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    function render() {
+      tabs.forEach(tab => {
+        const active = tab.dataset.target === selected.dataset.specialty;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
       });
-
-      // 2. Actualizar el panel visible en escritorio
-      accordionItems.forEach(item => {
-        item.classList.toggle('active', item.getAttribute('data-specialty') === targetSpecialty);
-      });
-    }
-
-    // Acordeón en móvil: todos parten cerrados; abrir uno cierra los demás
-    function toggleAccordion(targetItem) {
-      const willOpen = !targetItem.classList.contains('is-open');
-      accordionItems.forEach(item => {
-        const isMatch = item === targetItem && willOpen;
-        item.classList.toggle('is-open', isMatch);
+      items.forEach(item => {
+        const active = item === selected;
+        const open = expanded && active;
         const trigger = item.querySelector('.accordion-trigger');
-        if (trigger) {
-          trigger.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
-        }
+        const panel = item.querySelector('.specialist-tabpanel');
+        trigger.id = 'abrir-' + item.dataset.specialty;
+        item.classList.toggle('active', active);
+        item.classList.toggle('is-open', open);
+        trigger.setAttribute('aria-expanded', String(open));
+        panel.inert = mobile.matches ? !open : !active;
+        panel.setAttribute('role', mobile.matches ? 'region' : 'tabpanel');
+        panel.setAttribute('aria-labelledby', mobile.matches ? trigger.id : 'tab-' + item.dataset.specialty);
       });
-      if (willOpen) setActiveSpecialty(targetItem.getAttribute('data-specialty'));
     }
 
-    // Interacción de pestañas en escritorio
-    tabButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-target');
-        setActiveSpecialty(target);
+    function revealSelection() {
+      clearTimeout(scrollTimer);
+      if (!mobile.matches || !expanded) return;
+      // Esperar a que termine de plegarse el panel anterior antes de medir.
+      scrollTimer = setTimeout(() => {
+        if (!mobile.matches || !expanded) return;
+        const top = selected.getBoundingClientRect().top;
+        const bottom = selected.querySelector('.btn-booking').getBoundingClientRect().bottom;
+        if (top < 82 || bottom > window.innerHeight - 12) {
+          selected.scrollIntoView({ block: 'start', behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
+      }, prefersReducedMotion ? 0 : 410);
+    }
+
+    function select(item, open) {
+      selected = item;
+      expanded = open;
+      const url = new URL(location.href);
+      if (open) url.searchParams.set('especialidad', item.dataset.specialty);
+      else url.searchParams.delete('especialidad');
+      history.replaceState(history.state, '', url);
+      render();
+      revealSelection();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(items.find(item => item.dataset.specialty === tab.dataset.target), true));
+      tab.addEventListener('keydown', event => {
+        const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        const target = tabs[(next + tabs.length) % tabs.length];
+        target.focus();
+        target.click();
       });
     });
-
-    // Interacción de acordeón en móvil (modo exclusivo)
-    accordionItems.forEach(item => {
-      const trigger = item.querySelector('.accordion-trigger');
-      if (trigger) {
-        trigger.addEventListener('click', (e) => {
-          e.preventDefault();
-          toggleAccordion(item);
-
-          // Desplazamiento suave para enfocar el encabezado si queda fuera de vista
-          setTimeout(() => {
-            const rect = trigger.getBoundingClientRect();
-            if (rect.top < 70 || rect.top > window.innerHeight - 150) {
-              trigger.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-          }, 180);
-        });
-      }
+    items.forEach(item => {
+      item.querySelector('.accordion-trigger').addEventListener('click', () => {
+        select(item, item !== selected || !expanded);
+      });
     });
+    mobile.addEventListener('change', render);
+    render();
+    if (initial) revealSelection();
   }
 
   initSpecialistsTabs();
+
+  // Una guía puede tener varias vías de entrada. Conservar solo el área
+  // elegida explícitamente en la página de procedencia, sin guardar datos.
+  const guideBooking = document.querySelector('.sp-header a[href="reservas.html"]');
+  if (guideBooking) {
+    const area = new URLSearchParams(location.search).get('especialidad');
+    if (['fonoaudiologia', 'kinesiologia', 'terapia-ocupacional', 'psicologia'].includes(area)) {
+      guideBooking.href = 'reservas.html?especialidad=' + area;
+    }
+  }
 
   // ==========================================================================
   // SECCIÓN: ACORDEONES DESPLEGABLES (Programas y Servicios)
@@ -345,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ACORDEONES DE TERAPIAS (details/summary con animación suave)
   // ==========================================================================
   function initTherapyAccordions() {
-    const accordions = document.querySelectorAll('details');
+    const accordions = document.querySelectorAll('details:not(.specialist-expertiz)');
 
     accordions.forEach(acc => {
       const summary = acc.querySelector(':scope > summary');

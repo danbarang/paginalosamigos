@@ -53,23 +53,24 @@
 <body class="rounded-cards">
   <!-- @nav -->
 
-  <main style="padding-top: 180px;">
+  <main class="pagina-reservas">
     <div class="container text-center">
       <h1 class="text-hero mb-2 animate-on-scroll">Reserva tu hora</h1>
-      <p class="text-subtitle mb-4 animate-on-scroll">Agenda directamente en nuestra plataforma o contáctanos por nuestros canales oficiales. Atendemos de lunes a viernes, de 9:00 a 19:00.</p>
-      
-      <!-- SECCIÓN: AGENDAR CON ESPECIALISTAS -->
-      <section class="specialists-booking-section animate-on-scroll">
-        <h2 class="text-title text-center mb-4" style="color: var(--primary-dark); font-size: 2rem; letter-spacing: -0.01em;">Agenda con nuestros especialistas</h2>
-        
+      <p class="horario-breve"><img src="/iconos/terapia/32-reservar-hora.png" alt="" width="32" height="32" /><span>Lunes a viernes <strong>9:00 a 19:00</strong></span></p>
+      <p class="direccion-reserva"><a href="https://www.google.com/maps?q=Eusebio+Lillo+147,+Castro,+Chile" target="_blank" rel="noopener noreferrer">Eusebio Lillo 147, Castro</a></p>
+
+      <noscript><p><a class="btn btn-primary" href="https://losamigosctr.setmore.com/losamigos">Ver horas en Setmore</a></p></noscript>
+      <section class="specialists-booking-section">
+        <h2 class="text-title text-center mb-3">Elige una especialidad</h2>
+
         <div class="specialists-tabs-card">
           <!-- Desktop Tabs Navigation (role="tablist") -->
           <div class="specialists-tablist" role="tablist" aria-label="Especialidades">
-            <button class="specialist-tab-btn active" role="tab" id="tab-medicina" aria-selected="true" aria-controls="panel-medicina" data-target="medicina">Especialidades médicas</button>
-            <button class="specialist-tab-btn" role="tab" id="tab-fonoaudiologia" aria-selected="false" aria-controls="panel-fonoaudiologia" data-target="fonoaudiologia">Fonoaudiología</button>
-            <button class="specialist-tab-btn" role="tab" id="tab-kinesiologia" aria-selected="false" aria-controls="panel-kinesiologia" data-target="kinesiologia">Kinesiología</button>
-            <button class="specialist-tab-btn" role="tab" id="tab-terapia-ocupacional" aria-selected="false" aria-controls="panel-terapia-ocupacional" data-target="terapia-ocupacional">Terapia Ocupacional</button>
-            <button class="specialist-tab-btn" role="tab" id="tab-psicologia" aria-selected="false" aria-controls="panel-psicologia" data-target="psicologia">Psicología</button>
+            <button class="specialist-tab-btn active" role="tab" id="tab-medicina" aria-selected="true" aria-controls="panel-medicina" data-target="medicina"><img src="/iconos/terapia/30-evaluacion-clinica.png" alt="" width="30" height="30" />Especialidades médicas</button>
+            <button class="specialist-tab-btn" role="tab" id="tab-fonoaudiologia" aria-selected="false" aria-controls="panel-fonoaudiologia" data-target="fonoaudiologia"><img src="/iconos/terapia/03-fonoaudiologia.png" alt="" width="30" height="30" />Fonoaudiología</button>
+            <button class="specialist-tab-btn" role="tab" id="tab-kinesiologia" aria-selected="false" aria-controls="panel-kinesiologia" data-target="kinesiologia"><img src="/iconos/terapia/01-kinesiologia.png" alt="" width="30" height="30" />Kinesiología</button>
+            <button class="specialist-tab-btn" role="tab" id="tab-terapia-ocupacional" aria-selected="false" aria-controls="panel-terapia-ocupacional" data-target="terapia-ocupacional"><img src="/iconos/terapia/04-terapia-ocupacional.png" alt="" width="30" height="30" />Terapia Ocupacional</button>
+            <button class="specialist-tab-btn" role="tab" id="tab-psicologia" aria-selected="false" aria-controls="panel-psicologia" data-target="psicologia"><img src="/iconos/terapia/05-psicologia.png" alt="" width="30" height="30" />Psicología</button>
             <!-- @oculto: nutricion -->
             <button class="specialist-tab-btn" role="tab" id="tab-nutricion" aria-selected="false" aria-controls="panel-nutricion" data-target="nutricion">Nutrición</button>
             <!-- @/oculto -->
@@ -80,7 +81,7 @@
             <!-- Item 1: Especialidades médicas -->
             <div class="specialist-accordion-item active" id="item-medicina" data-specialty="medicina">
               <button class="accordion-trigger" aria-expanded="false" aria-controls="panel-medicina">
-                <span class="accordion-title">Especialidades médicas</span>
+                <span class="accordion-title"><img src="/iconos/terapia/30-evaluacion-clinica.png" alt="" width="32" height="32" />Especialidades médicas</span>
                 <span class="accordion-arrow">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </span>
@@ -89,29 +90,24 @@
               <div class="specialist-tabpanel" role="tabpanel" id="panel-medicina" aria-labelledby="tab-medicina">
                 <div class="specialist-profile">
                   <div class="specialist-avatar-wrap">
-                    <img src="https://images.unsplash.com/photo-1622902046580-2b47f47f5471?auto=format&fit=crop&w=400&q=80" alt="Foto referencial del profesional" class="specialist-avatar" loading="lazy" />
+                    <img src="/iconos/terapia/sticker-06-salud.png" alt="" class="specialist-avatar" width="140" height="140" loading="lazy" />
                     <span class="specialist-badge">Especialidades médicas</span>
                   </div>
                   <div class="specialist-info">
                     <div class="specialist-header">
-                      <h3 class="specialist-name">Dr. o Dra. NOMBRE APELLIDO</h3>
-                      <p class="specialist-role">Especialista médico</p>
-                    </div>
-                    <div class="specialist-expertiz">
-                      <span class="expertiz-label">Áreas de Expertiz Clínica:</span>
-                      <p class="expertiz-desc">Evaluación médica según la especialidad, coordinación con el equipo terapéutico y seguimiento conjunto de cada persona.</p>
-                    </div>
-                    <div class="specialist-tags">
-                      <span class="tag">Evaluación médica</span>
-                      <span class="tag">Trabajo en equipo</span>
-                      <span class="tag">Interconsulta</span>
+                      <h3 class="specialist-name">Médico especialista</h3>
+                      <p class="specialist-role">Evaluación médica y seguimiento</p>
                     </div>
                     <div class="specialist-action">
                       <a href="https://losamigosctr.setmore.com/losamigos" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-booking">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                        Agendar hora
+                        Ver horas en Setmore
                       </a>
                     </div>
+                    <details class="specialist-expertiz">
+                      <summary>Ver áreas de atención</summary>
+                      <p class="expertiz-desc">Evaluación médica según la especialidad, coordinación con el equipo terapéutico y seguimiento conjunto de cada persona.</p>
+                    </details>
                   </div>
                 </div>
               </div>
@@ -120,7 +116,7 @@
             <!-- Item 2: Fonoaudiología -->
             <div class="specialist-accordion-item" id="item-fonoaudiologia" data-specialty="fonoaudiologia">
               <button class="accordion-trigger" aria-expanded="false" aria-controls="panel-fonoaudiologia">
-                <span class="accordion-title">Fonoaudiología</span>
+                <span class="accordion-title"><img src="/iconos/terapia/03-fonoaudiologia.png" alt="" width="32" height="32" />Fonoaudiología</span>
                 <span class="accordion-arrow">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </span>
@@ -129,30 +125,24 @@
               <div class="specialist-tabpanel" role="tabpanel" id="panel-fonoaudiologia" aria-labelledby="tab-fonoaudiologia">
                 <div class="specialist-profile">
                   <div class="specialist-avatar-wrap">
-                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Foto referencial del profesional" class="specialist-avatar" loading="lazy" />
+                    <img src="/iconos/terapia/sticker-03-habla.png" alt="" class="specialist-avatar" width="140" height="140" loading="lazy" />
                     <span class="specialist-badge">Fonoaudiología</span>
                   </div>
                   <div class="specialist-info">
                     <div class="specialist-header">
-                      <h3 class="specialist-name">Flgo. NOMBRE APELLIDO</h3>
-                      <p class="specialist-role">Fonoaudiología clínica</p>
-                    </div>
-                    <div class="specialist-expertiz">
-                      <span class="expertiz-label">Áreas de Expertiz Clínica:</span>
-                      <p class="expertiz-desc">Trastornos de la deglución y disfagia en niños y adultos, motricidad orofacial, rehabilitación vocal profesional, retraso y trastornos del lenguaje infantil (TEL/TDL) y apraxia del habla.</p>
-                    </div>
-                    <div class="specialist-tags">
-                      <span class="tag">Deglución y Disfagia</span>
-                      <span class="tag">Voz Profesional</span>
-                      <span class="tag">Habla Infantil</span>
-                      <span class="tag">Motricidad Orofacial</span>
+                      <h3 class="specialist-name">Fonoaudiólogo/a</h3>
+                      <p class="specialist-role">Habla, lenguaje, voz y deglución</p>
                     </div>
                     <div class="specialist-action">
                       <a href="https://losamigosctr.setmore.com/losamigos" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-booking">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                        Agendar hora
+                        Ver horas en Setmore
                       </a>
                     </div>
+                    <details class="specialist-expertiz">
+                      <summary>Ver áreas de atención</summary>
+                      <p class="expertiz-desc">Trastornos de la deglución y disfagia en niños y adultos, motricidad orofacial, rehabilitación vocal profesional, retraso y trastornos del lenguaje infantil (TEL/TDL) y apraxia del habla.</p>
+                    </details>
                   </div>
                 </div>
               </div>
@@ -161,7 +151,7 @@
             <!-- Item 3: Kinesiología -->
             <div class="specialist-accordion-item" id="item-kinesiologia" data-specialty="kinesiologia">
               <button class="accordion-trigger" aria-expanded="false" aria-controls="panel-kinesiologia">
-                <span class="accordion-title">Kinesiología</span>
+                <span class="accordion-title"><img src="/iconos/terapia/01-kinesiologia.png" alt="" width="32" height="32" />Kinesiología</span>
                 <span class="accordion-arrow">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </span>
@@ -170,30 +160,24 @@
               <div class="specialist-tabpanel" role="tabpanel" id="panel-kinesiologia" aria-labelledby="tab-kinesiologia">
                 <div class="specialist-profile">
                   <div class="specialist-avatar-wrap">
-                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80" alt="Foto referencial del profesional" class="specialist-avatar" loading="lazy" />
+                    <img src="/iconos/terapia/sticker-21-equilibrio.png" alt="" class="specialist-avatar" width="140" height="140" loading="lazy" />
                     <span class="specialist-badge">Kinesiología</span>
                   </div>
                   <div class="specialist-info">
                     <div class="specialist-header">
-                      <h3 class="specialist-name">Klgo. NOMBRE APELLIDO</h3>
-                      <p class="specialist-role">Kinesiología · Neurorrehabilitación y traumatología</p>
-                    </div>
-                    <div class="specialist-expertiz">
-                      <span class="expertiz-label">Áreas de Expertiz Clínica:</span>
-                      <p class="expertiz-desc">Neurorehabilitación funcional del adulto mayor y secuelas de ACV, terapia manual ortopédica, rehabilitación traumatológica, reintegro deportivo y reeducación de la marcha.</p>
-                    </div>
-                    <div class="specialist-tags">
-                      <span class="tag">Neurorehabilitación</span>
-                      <span class="tag">Traumatología</span>
-                      <span class="tag">Terapia Manual</span>
-                      <span class="tag">Reeducación Motora</span>
+                      <h3 class="specialist-name">Kinesiólogo/a</h3>
+                      <p class="specialist-role">Movimiento, equilibrio y rehabilitación</p>
                     </div>
                     <div class="specialist-action">
                       <a href="https://losamigosctr.setmore.com/losamigos" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-booking">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                        Agendar hora
+                        Ver horas en Setmore
                       </a>
                     </div>
+                    <details class="specialist-expertiz">
+                      <summary>Ver áreas de atención</summary>
+                      <p class="expertiz-desc">Neurorehabilitación funcional del adulto mayor y secuelas de ACV, terapia manual ortopédica, rehabilitación traumatológica, reintegro deportivo y reeducación de la marcha.</p>
+                    </details>
                   </div>
                 </div>
               </div>
@@ -202,7 +186,7 @@
             <!-- Item 4: Terapia Ocupacional -->
             <div class="specialist-accordion-item" id="item-terapia-ocupacional" data-specialty="terapia-ocupacional">
               <button class="accordion-trigger" aria-expanded="false" aria-controls="panel-terapia-ocupacional">
-                <span class="accordion-title">Terapia Ocupacional</span>
+                <span class="accordion-title"><img src="/iconos/terapia/04-terapia-ocupacional.png" alt="" width="32" height="32" />Terapia Ocupacional</span>
                 <span class="accordion-arrow">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </span>
@@ -211,30 +195,24 @@
               <div class="specialist-tabpanel" role="tabpanel" id="panel-terapia-ocupacional" aria-labelledby="tab-terapia-ocupacional">
                 <div class="specialist-profile">
                   <div class="specialist-avatar-wrap">
-                    <img src="https://images.unsplash.com/photo-1594824813598-a664e40e69cb?auto=format&fit=crop&w=400&q=80" alt="Foto referencial del profesional" class="specialist-avatar" loading="lazy" />
+                    <img src="/iconos/terapia/sticker-29-bloques.png" alt="" class="specialist-avatar" width="140" height="140" loading="lazy" />
                     <span class="specialist-badge">Terapia Ocupacional</span>
                   </div>
                   <div class="specialist-info">
                     <div class="specialist-header">
-                      <h3 class="specialist-name">T.O. NOMBRE APELLIDO</h3>
-                      <p class="specialist-role">Terapia ocupacional · Infancia y adultez</p>
-                    </div>
-                    <div class="specialist-expertiz">
-                      <span class="expertiz-label">Áreas de Expertiz Clínica:</span>
-                      <p class="expertiz-desc">Terapia de integración sensorial (Ayres), desarrollo neuromotriz fino, autorregulación emocional y conductual, autonomía en actividades de la vida diaria y apoyo en neurodiversidad (TEA, TDAH).</p>
-                    </div>
-                    <div class="specialist-tags">
-                      <span class="tag">Integración Sensorial</span>
-                      <span class="tag">Neurodesarrollo</span>
-                      <span class="tag">Autonomía Diaria</span>
-                      <span class="tag">Motricidad Fina</span>
+                      <h3 class="specialist-name">Terapeuta ocupacional</h3>
+                      <p class="specialist-role">Autonomía, juego e integración sensorial</p>
                     </div>
                     <div class="specialist-action">
                       <a href="https://losamigosctr.setmore.com/losamigos" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-booking">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                        Agendar hora
+                        Ver horas en Setmore
                       </a>
                     </div>
+                    <details class="specialist-expertiz">
+                      <summary>Ver áreas de atención</summary>
+                      <p class="expertiz-desc">Terapia de integración sensorial (Ayres), desarrollo neuromotriz fino, autorregulación emocional y conductual, autonomía en actividades de la vida diaria y apoyo en neurodiversidad (TEA, TDAH).</p>
+                    </details>
                   </div>
                 </div>
               </div>
@@ -243,7 +221,7 @@
             <!-- Item 5: Psicología -->
             <div class="specialist-accordion-item" id="item-psicologia" data-specialty="psicologia">
               <button class="accordion-trigger" aria-expanded="false" aria-controls="panel-psicologia">
-                <span class="accordion-title">Psicología</span>
+                <span class="accordion-title"><img src="/iconos/terapia/05-psicologia.png" alt="" width="32" height="32" />Psicología</span>
                 <span class="accordion-arrow">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </span>
@@ -252,30 +230,24 @@
               <div class="specialist-tabpanel" role="tabpanel" id="panel-psicologia" aria-labelledby="tab-psicologia">
                 <div class="specialist-profile">
                   <div class="specialist-avatar-wrap">
-                    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80" alt="Foto referencial del profesional" class="specialist-avatar" loading="lazy" />
+                    <img src="/iconos/terapia/sticker-20-meditacion.png" alt="" class="specialist-avatar" width="140" height="140" loading="lazy" />
                     <span class="specialist-badge">Psicología</span>
                   </div>
                   <div class="specialist-info">
                     <div class="specialist-header">
-                      <h3 class="specialist-name">Ps. NOMBRE APELLIDO</h3>
-                      <p class="specialist-role">Psicología clínica · Infantojuvenil y adultos</p>
-                    </div>
-                    <div class="specialist-expertiz">
-                      <span class="expertiz-label">Áreas de Expertiz Clínica:</span>
-                      <p class="expertiz-desc">Psicoterapia clínica para niños, adolescentes y adultos, abordaje integral de cuadros ansiosos y trastornos del ánimo, orientación a cuidadores en crianza respetuosa y evaluación psicodiagnóstica.</p>
-                    </div>
-                    <div class="specialist-tags">
-                      <span class="tag">Ansiedad y Ánimo</span>
-                      <span class="tag">Infantojuvenil</span>
-                      <span class="tag">Orientación Familiar</span>
-                      <span class="tag">Vínculo y Crianza</span>
+                      <h3 class="specialist-name">Psicólogo/a</h3>
+                      <p class="specialist-role">Ansiedad, estado de ánimo y crianza</p>
                     </div>
                     <div class="specialist-action">
                       <a href="https://losamigosctr.setmore.com/losamigos" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-booking">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                        Agendar hora
+                        Ver horas en Setmore
                       </a>
                     </div>
+                    <details class="specialist-expertiz">
+                      <summary>Ver áreas de atención</summary>
+                      <p class="expertiz-desc">Psicoterapia clínica para niños, adolescentes y adultos, abordaje integral de cuadros ansiosos y trastornos del ánimo, orientación a cuidadores en crianza respetuosa y evaluación psicodiagnóstica.</p>
+                    </details>
                   </div>
                 </div>
               </div>
@@ -325,14 +297,11 @@
           </div>
         </div>
 
-        <!-- Banner Asistencia para Pacientes Indecisos -->
-        <div class="undecided-support-card animate-on-scroll">
-          <div class="support-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-          </div>
+        <!-- Orientación -->
+        <div class="undecided-support-card">
+          <img src="/iconos/terapia/sticker-26-escucha.png" alt="" width="64" height="64" loading="lazy" />
           <div class="support-text">
-            <h3 style="color: var(--primary-dark); font-size: 1.2rem; margin-bottom: 4px;">¿Dudas sobre con qué especialista agendar?</h3>
-            <p style="margin: 0; color: #5b5f62; font-size: 0.95rem;">Nuestro equipo clínico te orienta de forma personalizada para que elijas la disciplina y profesional más adecuado para tu caso.</p>
+            <h3>¿No sabes con quién agendar?</h3>
           </div>
           <div class="support-cta">
             <a href="https://wa.me/56950925082?text=Hola%2C%20quisiera%20orientaci%C3%B3n%20para%20saber%20qu%C3%A9%20especialista%20debo%20agendar" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="white-space: nowrap;">

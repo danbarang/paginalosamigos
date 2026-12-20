@@ -2645,3 +2645,111 @@ body.rounded-cards {
   .prog-planes li { flex-direction: column; align-items: flex-start; gap: 6px; }
   .prog-precio { align-items: flex-start; text-align: left; max-width: none; gap: 2px; }
 }
+
+/* Horario y accesos visuales, dentro de las secciones originales. */
+.horario-breve {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  color: var(--primary-dark);
+  font-size: 1.15rem;
+  line-height: 1.35;
+  position: relative;
+}
+.horario-breve strong { display: inline-block; margin-inline-start: .4rem; font-weight: 600; }
+#primer-paso .horario-breve { margin-bottom: var(--spacing-4); }
+#primer-paso .container > img { position: relative; margin-bottom: var(--spacing-1); }
+.esp-icono {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--white);
+  margin-bottom: var(--spacing-4);
+  box-shadow: 0 4px 12px rgba(32,77,57,.1);
+}
+.sp-header:has(.sp-motivos) h1 { font-size: clamp(3rem, 5vw, 4rem); text-wrap: balance; }
+.sp-motivos {
+  display: flex;
+  gap: 1rem 2.25rem;
+  margin: 0 0 var(--spacing-3);
+  flex-wrap: wrap;
+}
+.sp-motivos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .5rem;
+  color: var(--primary-dark);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.sp-motivos a:hover, .sp-motivos a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.sp-list li[id] { scroll-margin-top: 110px; }
+.sp-list li:target { background: var(--accent-green-light); }
+.pagina-reservas { padding-top: 148px; }
+.direccion-reserva { margin: .4rem 0 2rem; color: var(--text-muted); }
+.direccion-reserva a { text-decoration: underline; text-underline-offset: 3px; }
+.pagina-reservas .text-title { font-size: 1.9rem; }
+.specialist-tab-btn { flex-direction: column; gap: .5rem; padding: .85rem .4rem; }
+.specialist-tab-btn:focus-visible, .accordion-trigger:focus-visible { outline-offset: -4px; }
+.specialist-avatar-wrap { width: 150px; height: 150px; }
+.specialist-avatar { background: var(--white); object-fit: contain; padding: 10% 10% 16%; }
+.specialist-action { margin-top: 0; }
+details.specialist-expertiz { padding: 0; background: transparent; border: 0; }
+.specialist-expertiz summary {
+  display: list-item;
+  cursor: pointer;
+  color: var(--primary-dark);
+  font-weight: 500;
+  padding: .6rem 0;
+  min-height: 44px;
+}
+.specialist-accordion-item { scroll-margin-top: 94px; }
+.specialist-info { min-width: 0; }
+@media (max-width: 768px) {
+  .pagina-reservas { padding-top: 112px; }
+  .sp-container:has(.sp-motivos) .sp-tejuela { margin-bottom: 1rem; }
+  .sp-container:has(.sp-motivos) .sp-breadcrumb { margin-bottom: 1rem; }
+  .pagina-reservas .text-title { font-size: 1.48rem; }
+  .pagina-reservas h1 { font-size: clamp(2rem, 8.7vw, 2.6rem) !important; }
+  .direccion-reserva { margin-bottom: 1.45rem; }
+  .horario-breve { font-size: 1.06rem; }
+  .accordion-trigger { padding: 1rem; line-height: 1.35; gap: .5rem; }
+  .accordion-title img, .accordion-arrow { flex: none; }
+  .specialists-tabs-card { margin-bottom: 1.5rem; }
+  .specialist-avatar-wrap { width: 80px; height: 80px; }
+  .specialist-avatar { padding: 6%; border-width: 2px; box-shadow: none; }
+  .specialist-badge { display: none; }
+  .specialist-profile { gap: .6rem; }
+  .specialist-info { align-self: stretch; gap: .6rem; }
+  .specialist-action { width: 100%; }
+  .specialist-expertiz summary { text-align: center; list-style-position: inside; }
+  .specialists-panels .specialist-accordion-item.is-open .specialist-tabpanel { padding: 1rem 1rem .5rem; }
+  .sp-header:has(.sp-motivos) { text-align: center; }
+  .sp-header:has(.sp-motivos) h1 { font-size: clamp(1.95rem, 8vw, 2.6rem) !important; text-wrap: balance; }
+  .sp-header:has(.sp-motivos) .sp-lead { font-size: 1.08rem; line-height: 1.5; text-wrap: pretty; }
+  .sp-motivos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem .5rem; }
+  .sp-motivos a { flex-direction: column; text-wrap: balance; }
+  .sp-motivos a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 390px) {
+  .pagina-reservas .container, .sp-container:has(.sp-motivos) { padding-inline: 1rem; }
+  .sp-header:has(.sp-motivos) .sp-lead { margin-bottom: 1rem; }
+  .sp-motivos { gap: .65rem .4rem; margin-bottom: 1rem; }
+  .sp-motivos a { gap: .25rem; }
+  .horario-breve strong { display: block; margin: 0; }
+  .accordion-trigger { padding-inline: .8rem; font-size: 1rem; }
+  .pagina-reservas .btn-booking { padding-inline: .65rem; letter-spacing: 0; }
+  #primer-paso .text-title { font-size: 2rem !important; }
+}
+@media (max-width: 349px) {
+  .mobile-only-logo .brand-lockup { --h: 38px; }
+  .mobile-menu-btn { flex-shrink: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .specialists-panels .specialist-accordion-item .specialist-tabpanel,
+  .specialists-panels .specialist-accordion-item.active .specialist-tabpanel { transition: none; animation: none; }
+}
