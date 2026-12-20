@@ -50,7 +50,81 @@
   }
   </script>
   <style>
-    
+    .tratamientos {
+      padding: clamp(7.5rem, 12vw, 10rem) 0 var(--spacing-5);
+    }
+    .tratamientos .text-hero {
+      font-size: clamp(1.85rem, 5vw, 2.5rem) !important;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    .tratamientos .text-subtitle {
+      max-width: 50rem;
+      margin: 0 auto var(--spacing-5);
+      text-wrap: pretty;
+    }
+    .tratamientos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+      gap: var(--spacing-3);
+      text-align: left;
+    }
+    /* Al abrir una ficha, las demás conservan su altura natural. */
+    .tratamientos-grid:has(details[open]) {
+      align-items: start;
+    }
+    .tratamientos-grid .card {
+      padding: var(--spacing-2) var(--spacing-3) var(--spacing-1);
+    }
+    .tratamientos-grid h2,
+    .cond-group h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    .tratamientos-grid h2 {
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+    .tratamientos-grid img,
+    .cond-group img {
+      flex: none;
+      max-width: 27%;
+      height: auto;
+    }
+    .tratamientos-grid details {
+      border-top: 1px solid var(--accent-green-light);
+    }
+    .tratamientos-grid summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--spacing-1);
+      padding: var(--spacing-2) 0;
+      font-weight: 700;
+      color: var(--primary-color);
+      cursor: pointer;
+      user-select: none;
+    }
+    .tratamientos-grid details[open] summary {
+      padding-bottom: 0;
+    }
+    .tratamientos-grid details > div,
+    .tratamientos-grid .esp-more-link {
+      margin-bottom: var(--spacing-2);
+    }
+    #guias-condiciones {
+      scroll-margin-top: 5rem;
+    }
+    @media (max-width: 480px) {
+      .tratamientos .text-subtitle { margin-bottom: var(--spacing-4); }
+      .tratamientos-grid { gap: var(--spacing-2); }
+      .tratamientos-grid .card { padding-inline: var(--spacing-2); }
+      .tratamientos-grid h2 { font-size: 1.15rem; }
+    }
+
     /* Accordion styles */
     details > summary {
       list-style: none;
@@ -60,7 +134,6 @@
     }
     details > summary::after {
       content: '+';
-      float: right;
       font-size: 1.5rem;
       font-weight: 400;
       line-height: 1;
@@ -74,36 +147,40 @@
 <body class="rounded-cards">
   <!-- @nav -->
 
-  <main style="padding-top: 150px; padding-bottom: 0; background-color: var(--white);">
+  <main class="bg-white">
     
-    <!-- Hero / Intro -->
-    <!-- Accordion Section restored from original -->
-    <section style="padding-top: var(--spacing-6); padding-bottom: var(--spacing-6);">
+    <section class="tratamientos">
       <div class="container text-center">
-      <h1 class="text-hero mb-2 animate-on-scroll" style="font-size: 2.5rem; line-height: 1.2;">Tratamiento para cada condición en Castro</h1>
-      <p class="text-subtitle mb-6 animate-on-scroll">Nuestro equipo multidisciplinario aborda cada caso desde una perspectiva integral. Descubre cómo podemos ayudarte.</p>
+      <h1 class="text-hero mb-2 animate-on-scroll">Tratamiento para cada condición en Castro</h1>
+      <p class="text-subtitle animate-on-scroll">Nuestro equipo multidisciplinario aborda cada caso desde una perspectiva integral. Descubre cómo podemos ayudarte.</p>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: var(--spacing-4); text-align: left; align-items: start;">
+      <div class="tratamientos-grid">
         
         <!-- Condition 1 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">Secuelas ACV</h2>
-          <details name="terapias" style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-11-andador.png" alt="" width="84" height="84" />
+            Secuelas ACV
+          </h2>
+          <details name="terapias">
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Kinesiología:</strong> Rehabilitación de la marcha, equilibrio y control motor para recuperar la movilidad funcional de las extremidades.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Terapia ocupacional:</strong> Reentrenamiento en actividades de la vida diaria (AVD) y adaptación del entorno para maximizar la independencia.</p>
               <p style="margin-bottom: 0;"><strong>Fonoaudiología:</strong> Tratamiento especializado de afasias para recuperar la comunicación y rehabilitación de dificultades al tragar (disfagia).</p>
             </div>
           </details>
-          <a href="rehabilitacion-acv-castro.html" class="esp-more-link" style="margin-top: var(--spacing-2);">Rehabilitación después de un ACV <span aria-hidden="true">→</span></a>
+          <a href="rehabilitacion-acv-castro.html" class="esp-more-link">Rehabilitación después de un ACV <span aria-hidden="true">→</span></a>
         </article>
 
         <!-- Condition 2 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">Alzheimer</h2>
-          <details style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-40-memoria.webp" alt="" width="84" height="84" />
+            Alzheimer
+          </h2>
+          <details>
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Terapia ocupacional:</strong> Estimulación cognitiva estructurada y adaptación de rutinas para mantener la autonomía el mayor tiempo posible.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Fonoaudiología:</strong> Preservación de habilidades comunicativas y prevención/manejo de problemas de deglución.</p>
@@ -113,10 +190,13 @@
         </article>
 
         <!-- Condition 3 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">Parkinson</h2>
-          <details style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-24-zancada.png" alt="" width="84" height="84" />
+            Parkinson
+          </h2>
+          <details>
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Kinesiología:</strong> Ejercicios de amplitud de movimiento orientados a la movilidad y el equilibrio.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Fonoaudiología:</strong> Tratamiento intensivo de la hipofonía (volumen bajo de voz) y monitorización constante de la deglución segura.</p>
@@ -126,10 +206,13 @@
         </article>
 
         <!-- Condition 4 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">Infarto al miocardio</h2>
-          <details style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-06-salud.png" alt="" width="84" height="84" loading="lazy" />
+            Infarto al miocardio
+          </h2>
+          <details>
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Kinesiología:</strong> Programas de ejercicio físico graduado, progresivo y monitoreado para recuperar y fortalecer la capacidad cardiovascular.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Nutrición:</strong> Asesoría alimentaria orientada al manejo de los factores de riesgo cardiovascular.</p>
@@ -139,24 +222,30 @@
         </article>
 
         <!-- Condition 5 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">Condición del espectro autista</h2>
-          <details style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-37-integracion-sensorial.webp" alt="" width="84" height="84" loading="lazy" />
+            Condición del espectro autista
+          </h2>
+          <details>
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Terapia ocupacional:</strong> Apoyo en la respuesta a sonidos, texturas y movimientos, y en las rutinas del día, para favorecer la participación en la casa y el colegio.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Fonoaudiología:</strong> Desarrollo del lenguaje comprensivo, expresivo, y trabajo específico en las habilidades pragmáticas de comunicación social.</p>
               <p style="margin-bottom: 0;"><strong>Psicología:</strong> Apoyo activo en regulación emocional, fomento de la flexibilidad cognitiva y entrega de herramientas psicoeducativas a la familia.</p>
             </div>
           </details>
-          <a href="autismo-tea-castro.html" class="esp-more-link" style="margin-top: var(--spacing-2);">Más sobre autismo (TEA) <span aria-hidden="true">→</span></a>
+          <a href="autismo-tea-castro.html" class="esp-more-link">Más sobre autismo (TEA) <span aria-hidden="true">→</span></a>
         </article>
 
         <!-- Condition 6 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">Parálisis cerebral</h2>
-          <details style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-12-balon-terapeutico.png" alt="" width="84" height="84" loading="lazy" />
+            Parálisis cerebral
+          </h2>
+          <details>
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Kinesiología:</strong> Abordaje del tono muscular, la postura y el desarrollo motor.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Terapia ocupacional:</strong> Prescripción y entrenamiento en ayudas técnicas, buscando maximizar la participación autónoma en el juego y el colegio.</p>
@@ -166,10 +255,13 @@
         </article>
 
         <!-- Condition 7 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">TDAH</h2>
-          <details style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-29-bloques.png" alt="" width="84" height="84" loading="lazy" />
+            TDAH
+          </h2>
+          <details>
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Psicología:</strong> Entrenamiento directo en funciones ejecutivas (como planificación y atención focalizada) e implementación de estrategias conductuales.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Terapia ocupacional:</strong> Estrategias para organizar el entorno y las rutinas que apoyan la atención en el día a día.</p>
@@ -179,10 +271,13 @@
         </article>
 
         <!-- Condition 8 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">Discapacidad intelectual</h2>
-          <details style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-15-acompanamiento.png" alt="" width="84" height="84" loading="lazy" />
+            Discapacidad intelectual
+          </h2>
+          <details>
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Terapia ocupacional:</strong> Entrenamiento pragmático en habilidades adaptativas y rutinas comunitarias orientadas a promover la vida independiente.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Fonoaudiología:</strong> Fomento de sistemas y herramientas para la comunicación funcional, asegurando la comprensión del entorno.</p>
@@ -192,10 +287,13 @@
         </article>
 
         <!-- Condition 9 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">Síndrome de Down</h2>
-          <details style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-30-pintura.png" alt="" width="84" height="84" loading="lazy" />
+            Síndrome de Down
+          </h2>
+          <details>
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Kinesiología:</strong> Estimulación psicomotora temprana para acompañar el desarrollo motor.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Fonoaudiología:</strong> Terapia miofuncional enfocada en la tonicidad orofacial y el desarrollo temprano de un habla clara e inteligible.</p>
@@ -205,10 +303,13 @@
         </article>
 
         <!-- Condition 10 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">Depresión</h2>
-          <details style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-36-psicologia-clinica.webp" alt="" width="84" height="84" loading="lazy" />
+            Depresión
+          </h2>
+          <details>
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Psicología:</strong> Psicoterapia basada en evidencia (cognitivo-conductual) para identificar y reestructurar ciclos de pensamiento disfuncionales.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Nutrición:</strong> Orientación alimentaria como parte del cuidado integral.</p>
@@ -218,10 +319,13 @@
         </article>
 
         <!-- Condition 11 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">Ansiedad</h2>
-          <details style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-38-ansiedad.webp" alt="" width="84" height="84" loading="lazy" />
+            Ansiedad
+          </h2>
+          <details>
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Psicología:</strong> Intervención y entrenamiento en técnicas de relajación profunda, afrontamiento de crisis y reestructuración cognitiva.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Terapia ocupacional:</strong> Identificación proactiva de desencadenantes y aplicación de estrategias sensoriales y físicas para la modulación.</p>
@@ -231,10 +335,13 @@
         </article>
 
         <!-- Condition 12 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">Obesidad</h2>
-          <details style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-33-nutricion.webp" alt="" width="84" height="84" loading="lazy" />
+            Obesidad
+          </h2>
+          <details>
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Nutrición:</strong> Diseño realista de planes de alimentación adaptados al paciente, enfocados en la educación y sostenibilidad a largo plazo.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Psicología:</strong> Abordaje de la conducta alimentaria (hambre emocional), fortalecimiento de la imagen corporal y autoestima.</p>
@@ -244,10 +351,13 @@
         </article>
 
         <!-- Condition 13 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">Secuelas TEC</h2>
-          <details style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-16-banda-elastica.png" alt="" width="84" height="84" loading="lazy" />
+            Secuelas TEC
+          </h2>
+          <details>
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Fonoaudiología:</strong> Rehabilitación focalizada en las redes del lenguaje, memoria de trabajo verbal y habilidades comunicativas complejas.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Terapia ocupacional:</strong> Reentrenamiento exhaustivo en funciones ejecutivas y adaptación de puestos de trabajo para el retorno seguro.</p>
@@ -257,24 +367,30 @@
         </article>
 
         <!-- Condition 14 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">Apraxia Infantil</h2>
-          <details style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-39-apraxia-infantil.webp" alt="" width="84" height="84" loading="lazy" />
+            Apraxia Infantil
+          </h2>
+          <details>
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Fonoaudiología:</strong> Terapia motora del habla altamente estructurada para enseñar al cerebro a programar secuencias de movimientos orales.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Terapia ocupacional:</strong> Soporte global en la praxis motora del desarrollo y modulación especializada de los sistemas táctil y propioceptivo.</p>
               <p style="margin-bottom: 0;"><strong>Psicología:</strong> Acompañamiento fundamental para manejar la frustración comunicativa, protegiendo y reforzando la autoestima infantil.</p>
             </div>
           </details>
-          <a href="lenguaje-infantil-castro.html" class="esp-more-link" style="margin-top: var(--spacing-2);">Evaluación del lenguaje infantil <span aria-hidden="true">→</span></a>
+          <a href="lenguaje-infantil-castro.html" class="esp-more-link">Evaluación del lenguaje infantil <span aria-hidden="true">→</span></a>
         </article>
 
         <!-- Condition 15 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">Deterioro cognitivo leve</h2>
-          <details style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-31-rompecabezas.png" alt="" width="84" height="84" loading="lazy" />
+            Deterioro cognitivo leve
+          </h2>
+          <details>
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Terapia ocupacional:</strong> Diseño y ejecución de talleres de estimulación y uso de compensaciones ambientales para los olvidos cotidianos.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Fonoaudiología:</strong> Dinámicas activas para el mantenimiento del vocabulario léxico, la agilidad verbal y la comprensión auditiva veloz.</p>
@@ -284,10 +400,13 @@
         </article>
 
         <!-- Condition 16 -->
-        <article class="card animate-on-scroll" style="display: flex; flex-direction: column;">
-          <h2 class="mb-3" style="color: var(--primary-dark); font-size: 1.25rem;">Trastornos del aprendizaje</h2>
-          <details style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: var(--spacing-3);">
-            <summary style="font-weight: 700; color: var(--primary-color); cursor: pointer; user-select: none; padding-bottom: var(--spacing-2);">Ver enfoques terapéuticos</summary>
+        <article class="card animate-on-scroll">
+          <h2>
+            <img src="/iconos/terapia/sticker-25-lectura.png" alt="" width="84" height="84" loading="lazy" />
+            Trastornos del aprendizaje
+          </h2>
+          <details>
+            <summary>Ver enfoques terapéuticos</summary>
             <div style="font-size: 0.9rem; line-height: 1.6; margin-top: var(--spacing-2);">
               <p style="margin-bottom: var(--spacing-2);"><strong>Psicología:</strong> Intervención de apoyo afectivo para cuidar la autoestima académica y entrenamiento de actitudes frente al fracaso escolar.</p>
               <p style="margin-bottom: var(--spacing-2);"><strong>Fonoaudiología:</strong> Fortalecimiento intenso de las bases del aprendizaje: conciencia fonológica, decodificación lectora y ortografía.</p>
@@ -307,7 +426,10 @@
         <p class="text-subtitle text-center animate-on-scroll">Qué es, cómo la abordamos y qué dice la evidencia.</p>
         <div class="cond-grid">
         <div class="cond-group">
-          <h3>Fonoaudiología</h3>
+          <h3>
+            <img src="/iconos/terapia/sticker-03-habla.png" alt="" width="56" height="56" loading="lazy" />
+            Fonoaudiología
+          </h3>
           <ul>
             <li><a href="lenguaje-infantil-castro.html">Lenguaje infantil</a></li>
             <li><a href="trastornos-habla-lenguaje-castro.html">Trastornos del habla y del lenguaje</a></li>
@@ -318,7 +440,10 @@
           </ul>
         </div>
         <div class="cond-group">
-          <h3>Kinesiología</h3>
+          <h3>
+            <img src="/iconos/terapia/sticker-35-kinesiologia-clinica.webp" alt="" width="56" height="56" loading="lazy" />
+            Kinesiología
+          </h3>
           <ul>
             <li><a href="rehabilitacion-acv-castro.html">Rehabilitación después de un ACV</a></li>
             <li><a href="dolor-lumbar-castro.html">Dolor lumbar</a></li>
@@ -327,7 +452,10 @@
           </ul>
         </div>
         <div class="cond-group">
-          <h3>Terapia ocupacional</h3>
+          <h3>
+            <img src="/iconos/terapia/sticker-29-bloques.png" alt="" width="56" height="56" loading="lazy" />
+            Terapia ocupacional
+          </h3>
           <ul>
             <li><a href="integracion-sensorial-castro.html">Integración sensorial</a></li>
             <li><a href="motricidad-fina-castro.html">Motricidad fina y escritura</a></li>
@@ -335,7 +463,10 @@
           </ul>
         </div>
         <div class="cond-group">
-          <h3>Psicología</h3>
+          <h3>
+            <img src="/iconos/terapia/sticker-36-psicologia-clinica.webp" alt="" width="56" height="56" loading="lazy" />
+            Psicología
+          </h3>
           <ul>
             <li><a href="ansiedad-castro.html">Ansiedad</a></li>
             <li><a href="depresion-castro.html">Depresión</a></li>
