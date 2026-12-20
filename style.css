@@ -2730,6 +2730,13 @@ body.rounded-cards {
   line-height: 1.25;
 }
 .sp-motivos a:hover, .sp-motivos a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 360px) {
+  .sp-page--fono .sp-motivos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem .5rem;
+  }
+}
 .sp-list li[id] { scroll-margin-top: 110px; }
 .sp-list li:target { background: var(--accent-green-light); }
 .pagina-reservas { padding-top: 148px; }
@@ -2769,6 +2776,14 @@ body.rounded-cards {
   .accordion-trigger { padding-inline: .8rem; font-size: 1rem; }
   .pagina-reservas .btn-booking { padding-inline: .65rem; letter-spacing: 0; }
   #primer-paso .text-title { font-size: 2rem !important; }
+}
+@media (max-width: 768px) {
+  .sp-page--fono .sp-container :is(.sp-tejuela, .sp-breadcrumb, .text-hero, .perfil-breve, .sp-lead, .specialist-tags, .sp-motivos) {
+    margin-bottom: .75rem;
+  }
+  .sp-page--fono .sp-header .sp-lead { font-size: 1rem; line-height: 1.45; }
+  .sp-page--fono .sp-motivos { row-gap: .5rem; }
+  .sp-page--fono .sp-header .btn { padding-block: .85rem; }
 }
 @media (max-width: 349px) {
   .mobile-only-logo .brand-lockup { --h: 38px; }
