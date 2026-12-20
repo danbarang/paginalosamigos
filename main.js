@@ -166,7 +166,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let selected = initial || items[0];
     // En celular el acordeón comienza cerrado, excepto si la persona ya eligió un área.
     let expanded = Boolean(initial);
-    let scrollTimer;
 
     function render() {
       tabs.forEach(tab => {
@@ -191,17 +190,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function revealSelection() {
-      clearTimeout(scrollTimer);
       if (!mobile.matches || !expanded) return;
-      // Esperar a que termine de plegarse el panel anterior antes de medir.
-      scrollTimer = setTimeout(() => {
-        if (!mobile.matches || !expanded) return;
-        const top = selected.getBoundingClientRect().top;
-        const bottom = selected.querySelector('.btn-booking').getBoundingClientRect().bottom;
-        if (top < 82 || bottom > window.innerHeight - 12) {
-          selected.scrollIntoView({ block: 'start', behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-        }
-      }, prefersReducedMotion ? 0 : 410);
+      const top = selected.getBoundingClientRect().top;
+      const bottom = selected.querySelector('.specialist-tabpanel').getBoundingClientRect().bottom;
+      if (top < 82 || bottom > window.innerHeight - 12) {
+        selected.scrollIntoView({ block: 'start', behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
     }
 
     function select(item, open) {
@@ -374,7 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ACORDEONES DE TERAPIAS (details/summary con animación suave)
   // ==========================================================================
   function initTherapyAccordions() {
-    const accordions = document.querySelectorAll('details:not(.specialist-expertiz)');
+    const accordions = document.querySelectorAll('details');
 
     accordions.forEach(acc => {
       const summary = acc.querySelector(':scope > summary');

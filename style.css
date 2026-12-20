@@ -1425,7 +1425,7 @@ body.rounded-cards {
 
 .specialists-panels .specialist-accordion-item.active .specialist-tabpanel {
   display: block;
-  animation: fadeInPanel 0.35s ease-out forwards;
+  animation: fadeInPanel 0.18s ease-out forwards;
 }
 
 @keyframes fadeInPanel {
@@ -1445,6 +1445,10 @@ body.rounded-cards {
   gap: var(--spacing-5);
   align-items: center;
   padding: 40px 44px;
+}
+
+.specialist-profile + .specialist-profile {
+  border-top: 1px solid rgba(32, 77, 57, 0.15);
 }
 
 .specialist-avatar-wrap {
@@ -1508,7 +1512,7 @@ body.rounded-cards {
 
 .specialist-expertiz {
   background: #faf6ee;
-  padding: 16px 20px;
+  padding: 12px 16px;
   border-radius: 10px;
   border: 1px solid rgba(32, 77, 57, 0.08);
 }
@@ -1673,42 +1677,37 @@ body.rounded-cards {
     transform: rotate(180deg);
   }
 
-  /* Contenedor colapsable del acordeón */
-  .specialists-panels .specialist-accordion-item .specialist-tabpanel {
-    display: block !important;
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    padding: 0 20px;
-    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.3s ease;
+  /* Cada especialidad muestra todas sus fichas, sin límite de altura. */
+  .specialists-panels .specialist-accordion-item:not(.is-open) .specialist-tabpanel {
+    display: none;
   }
 
-  .specialists-panels .specialist-accordion-item.is-open .specialist-tabpanel {
-    max-height: 1200px;
-    opacity: 1;
-    padding: 24px 20px;
+  .specialist-accordion-item.is-open .specialist-tabpanel {
+    padding: 1rem;
     border-bottom: 1px solid rgba(32, 77, 57, 0.08);
     background: #faf6ee;
   }
 
-  /* Disposición vertical del perfil en móvil */
   .specialist-profile {
-    flex-direction: column;
-    text-align: center;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
     padding: 0;
-    gap: 20px;
+    gap: .8rem;
+  }
+
+  .specialist-profile + .specialist-profile {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
   }
 
   .specialist-avatar-wrap {
-    width: 140px;
-    height: 140px;
+    width: clamp(64px, 18vw, 88px);
+    height: clamp(64px, 18vw, 88px);
   }
 
-  .specialist-info {
-    text-align: center;
-    align-items: center;
-    gap: 14px;
-  }
+  .specialist-avatar { border-width: 2px; box-shadow: none; }
+  .specialist-badge { display: none; }
+  .specialist-info { display: contents; }
 
   .specialist-header {
     border-bottom: none;
@@ -1716,17 +1715,17 @@ body.rounded-cards {
   }
 
   .specialist-name {
-    font-size: 1.4rem;
+    font-size: 1.18rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
   }
 
-  .specialist-expertiz {
-    text-align: left;
-    width: 100%;
-  }
-
-  .specialist-tags {
-    justify-content: center;
-  }
+  .specialist-role { line-height: 1.3; }
+  .specialist-expertiz, .specialist-tags, .specialist-action { grid-column: 1 / -1; }
+  .specialist-expertiz { padding: 0; border: 0; }
+  .expertiz-desc { line-height: 1.4; }
+  .specialist-tags { gap: 6px; margin: 0; }
+  .specialist-tags .tag { padding: 4px 8px; }
 
   .btn-booking {
     width: 100%;
@@ -2693,20 +2692,9 @@ body.rounded-cards {
 .direccion-reserva { margin: .4rem 0 2rem; color: var(--text-muted); }
 .direccion-reserva a { text-decoration: underline; text-underline-offset: 3px; }
 .pagina-reservas .text-title { font-size: 1.9rem; }
-.specialist-tab-btn { flex-direction: column; gap: .5rem; padding: .85rem .4rem; }
+.specialist-tab-btn { flex-direction: column; gap: .3rem; padding: .55rem .4rem; }
 .specialist-tab-btn:focus-visible, .accordion-trigger:focus-visible { outline-offset: -4px; }
-.specialist-avatar-wrap { width: 150px; height: 150px; }
-.specialist-avatar { background: var(--white); object-fit: contain; padding: 10% 10% 16%; }
 .specialist-action { margin-top: 0; }
-details.specialist-expertiz { padding: 0; background: transparent; border: 0; }
-.specialist-expertiz summary {
-  display: list-item;
-  cursor: pointer;
-  color: var(--primary-dark);
-  font-weight: 500;
-  padding: .6rem 0;
-  min-height: 44px;
-}
 .specialist-accordion-item { scroll-margin-top: 94px; }
 .specialist-info { min-width: 0; }
 @media (max-width: 768px) {
@@ -2717,17 +2705,9 @@ details.specialist-expertiz { padding: 0; background: transparent; border: 0; }
   .pagina-reservas h1 { font-size: clamp(2rem, 8.7vw, 2.6rem) !important; }
   .direccion-reserva { margin-bottom: 1.45rem; }
   .horario-breve { font-size: 1.06rem; }
-  .accordion-trigger { padding: 1rem; line-height: 1.35; gap: .5rem; }
+  .accordion-trigger { padding: .65rem 1rem; line-height: 1.35; gap: .5rem; }
   .accordion-title img, .accordion-arrow { flex: none; }
   .specialists-tabs-card { margin-bottom: 1.5rem; }
-  .specialist-avatar-wrap { width: 80px; height: 80px; }
-  .specialist-avatar { padding: 6%; border-width: 2px; box-shadow: none; }
-  .specialist-badge { display: none; }
-  .specialist-profile { gap: .6rem; }
-  .specialist-info { align-self: stretch; gap: .6rem; }
-  .specialist-action { width: 100%; }
-  .specialist-expertiz summary { text-align: center; list-style-position: inside; }
-  .specialists-panels .specialist-accordion-item.is-open .specialist-tabpanel { padding: 1rem 1rem .5rem; }
   .sp-header:has(.sp-motivos) { text-align: center; }
   .sp-header:has(.sp-motivos) h1 { font-size: clamp(1.95rem, 8vw, 2.6rem) !important; text-wrap: balance; }
   .sp-header:has(.sp-motivos) .sp-lead { font-size: 1.08rem; line-height: 1.5; text-wrap: pretty; }
