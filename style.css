@@ -1579,6 +1579,13 @@ body.rounded-cards {
   margin-top: 2px;
 }
 
+.specialist-tags .expertiz-label {
+  flex-basis: 100%;
+  margin-bottom: 0;
+}
+
+.sp-header .specialist-tags { margin-bottom: 1rem; }
+
 .specialist-tags .tag {
   background: var(--accent-green-light);
   color: var(--primary-dark);
@@ -2746,6 +2753,7 @@ body.rounded-cards {
   .accordion-title img, .accordion-arrow { flex: none; }
   .specialists-tabs-card { margin-bottom: 1.5rem; }
   .sp-header:has(.sp-motivos) { text-align: center; }
+  .sp-header .specialist-tags { justify-content: center; }
   .sp-header:has(.sp-motivos) h1 { font-size: clamp(1.95rem, 8vw, 2.6rem) !important; text-wrap: balance; }
   .sp-header:has(.sp-motivos) .sp-lead { font-size: 1.08rem; line-height: 1.5; text-wrap: pretty; }
   .sp-motivos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem .5rem; }
