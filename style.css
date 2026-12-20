@@ -44,7 +44,7 @@
   --radius-sm: 0px;
   --radius-md: 0px;
   --radius-lg: 0px;
-  --radius-btn: 8px;
+  --radius-btn: var(--radius-full);
   --radius-full: 9999px;
 
   /* Shadows (Depth) */
@@ -155,7 +155,7 @@ a {
   justify-content: center;
   gap: var(--spacing-1);
   padding: calc(var(--spacing-2) * 1.2) var(--spacing-4);
-  border-radius: var(--radius-btn, 8px);
+  border-radius: var(--radius-btn);
   font-weight: 600;
   font-size: 1.1rem;
   font-family: var(--font-body);
@@ -175,7 +175,7 @@ a {
 .btn-primary {
   background-color: var(--primary-dark);
   color: var(--white);
-  border-radius: var(--radius-btn, 8px);
+  border-radius: var(--radius-btn);
   box-shadow: 0 4px 14px rgba(32, 77, 57, 0.35);
 }
 
@@ -188,7 +188,7 @@ a {
 .btn-accent {
   background-color: var(--accent-coral); /* madera, con texto blanco: contraste 6:1 */
   color: var(--white);
-  border-radius: var(--radius-btn, 8px);
+  border-radius: var(--radius-btn);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); /* Sombreado oscuro en lugar de luz/glow */
 }
 
@@ -215,7 +215,7 @@ a {
   background-color: transparent;
   color: var(--primary-dark);
   border: 2px solid var(--primary-dark);
-  border-radius: var(--radius-btn, 8px);
+  border-radius: var(--radius-btn);
   box-shadow: none;
 }
 
@@ -1563,7 +1563,6 @@ body.rounded-cards {
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  border-radius: 8px;
   box-shadow: 0 4px 14px rgba(32, 77, 57, 0.2);
   transition: all 0.3s ease;
 }
@@ -2325,7 +2324,7 @@ body.rounded-cards {
 }
 
 /* Íconos de la marca en "Nuestros servicios integrales" */
-.service-col .icon img { width: 48px; height: 48px; }
+.service-col .icon img { width: 75%; height: 75%; object-fit: contain; }
 
 /* Carrusel de equipo y familias: se desliza a mano, sin movimiento automático */
 .marquee-track {
